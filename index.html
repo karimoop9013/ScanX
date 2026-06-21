@@ -321,7 +321,7 @@ animation:wave 1.1s infinite ease-in-out;
 </div>
 
 <div class="music-controls">
-<button onclick="toggleMusic()">⏯ Music</button>
+<button onclick="toggleMusic()">🔊 Sound</button>
 </div>
 
 <div class="music-wave">
@@ -343,18 +343,14 @@ document.getElementById("bgMusic").play().catch(()=>{});
 
 /* MUSIC */
 let music=document.getElementById("bgMusic");
-let isPlaying=false;
 
 function toggleMusic(){
-if(!isPlaying){
-music.play();
-isPlaying=true;
-startWave();
-}else{
-music.pause();
-isPlaying=false;
-stopWave();
-}
+
+music.muted = !music.muted;
+
+document.querySelector(".music-controls button").innerHTML =
+music.muted ? "🔇 Muted" : "🔊 Sound";
+
 }
 
 function startWave(){
